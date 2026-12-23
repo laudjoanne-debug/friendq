@@ -1,0 +1,14 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Level 2: Dino Run Styles
+   ========================================================================== */
+
+.dino-canvas-frame {
+  background: linear-gradient(180deg, #dff1ff 0%, #f5ecff 72%, #d9f3e4 100%);
+}
+
+.mobile-jump-btn {
+  width: 100%;
+  max-width: 320px;
+  min-height: 54px;
+  font-size: 1.08rem;
+}

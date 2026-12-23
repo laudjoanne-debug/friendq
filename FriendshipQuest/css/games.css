@@ -1,0 +1,254 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Shared Mini-Game Layout, HUD & Victory Modal Styles
+   ========================================================================== */
+
+.game-shell {
+  max-width: 760px;
+}
+
+.game-header-card {
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.game-level-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lavender-soft);
+  color: var(--purple-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 3.6vw, 1.65rem);
+  color: var(--ink);
+  line-height: 1.22;
+}
+
+.game-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: 0 4px 12px rgba(125, 86, 216, 0.08);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hud-pill strong {
+  color: var(--purple-deep);
+}
+
+.game-stage-card {
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.game-hint-text {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin: 10px 0 0;
+}
+
+/* Route Progress Bar (Dino Run & Flappy Bird) */
+.route-progress-wrap {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid var(--border-soft);
+}
+
+.route-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--purple-deep);
+  margin-bottom: 6px;
+}
+
+.route-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: #ece5fa;
+  overflow: hidden;
+}
+
+.route-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b492ff 0%, #ff8cb8 60%, #ffd473 100%);
+  transition: width 120ms linear;
+}
+
+/* Game Overlay / Victory / Game Over Modal */
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(63, 45, 86, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.game-overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px;
+  border-radius: 30px;
+  background: #fffdfa;
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: fqPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay-emoji {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.overlay-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.overlay-text {
+  margin: 0 0 18px;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.overlay-save-status {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--lavender-soft);
+  color: var(--purple-deep);
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Canvas Wrapper */
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(125, 86, 216, 0.14);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #eef7ff;
+}
+
+.canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.canvas-tap-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 250, 255, 0.56);
+  backdrop-filter: blur(2px);
+  text-align: center;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.canvas-tap-prompt.hidden {
+  display: none;
+}
+
+.canvas-tap-prompt h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.canvas-tap-prompt p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 520px) {
+  .game-stage-card {
+    padding: 12px;
+  }
+
+  .hud-pill {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+  }
+}

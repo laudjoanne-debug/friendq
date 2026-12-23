@@ -1,0 +1,268 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Secret Letter Envelope & Cream Stationery Styles
+   ========================================================================== */
+
+.letter-shell {
+  max-width: 720px;
+}
+
+.letter-intro {
+  text-align: center;
+  padding: 22px 20px;
+  margin-bottom: 20px;
+}
+
+.letter-intro h1 {
+  margin: 6px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.05rem);
+  color: var(--ink);
+}
+
+.letter-intro p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Envelope Stage */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 16px 34px;
+}
+
+.envelope-scene {
+  position: relative;
+  width: min(340px, 88vw);
+  height: 220px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffaf0 0%, #ffeef4 100%);
+  border: 2.5px solid #ecc6ad;
+  box-shadow: 0 18px 40px rgba(154, 116, 240, 0.2);
+  overflow: hidden;
+}
+
+/* Envelope inner bottom folds */
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(142deg, transparent 49.5%, rgba(236, 198, 173, 0.52) 50%, rgba(255, 246, 236, 0.92) 50.5%),
+    linear-gradient(-142deg, transparent 49.5%, rgba(236, 198, 173, 0.52) 50%, rgba(255, 240, 246, 0.92) 50.5%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.envelope-peek {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  top: 26px;
+  border-radius: 12px;
+  background: #fffdf7;
+  border: 1.5px solid #edd9be;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: #7c54d4;
+  z-index: 1;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(180deg, #ffe7ef 0%, #fff4e6 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top: 2.5px solid #ecc6ad;
+  transform-origin: top center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  filter: drop-shadow(0 6px 10px rgba(180, 140, 160, 0.18));
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffadc9 0%, #f06595 75%);
+  border: 3px solid #fff0f6;
+  box-shadow: 0 8px 18px rgba(210, 80, 128, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  z-index: 4;
+  transition: transform 420ms ease, opacity 360ms ease;
+}
+
+.envelope-scene.is-opening .envelope-flap {
+  transform: rotateX(175deg);
+}
+
+.envelope-scene.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.envelope-scene.is-opening .envelope-peek {
+  transform: translateY(-76px);
+}
+
+/* Cream Parchment Letter */
+.parchment-wrap {
+  animation: fqPopIn 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.parchment-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 210, 220, 0.42) 0%, transparent 34%),
+    radial-gradient(circle at 88% 88%, rgba(211, 236, 219, 0.48) 0%, transparent 36%),
+    linear-gradient(180deg, #fffdf7 0%, #fff8e9 55%, #fff2e8 100%);
+  border: 3px solid #dcc6a5;
+  border-radius: 26px;
+  padding: 34px 28px 32px;
+  box-shadow:
+    inset 0 0 0 8px rgba(255, 255, 255, 0.62),
+    inset 0 0 0 10px rgba(215, 180, 158, 0.38),
+    0 20px 50px rgba(125, 86, 216, 0.18);
+  overflow: hidden;
+}
+
+.parchment-corner {
+  position: absolute;
+  font-size: 1.45rem;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.pc-tl { top: 14px; left: 16px; }
+.pc-tr { top: 14px; right: 16px; }
+.pc-bl { bottom: 14px; left: 16px; }
+.pc-br { bottom: 14px; right: 16px; }
+
+.parchment-holiday-mark {
+  margin: 2px 0 10px;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: #b05f73;
+}
+
+.parchment-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  color: #7a4fb8;
+  line-height: 1.15;
+}
+
+.parchment-to {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c75b88;
+}
+
+.parchment-divider {
+  text-align: center;
+  color: #dca9bd;
+  font-size: 1rem;
+  letter-spacing: 0.4em;
+  margin: 18px 0;
+}
+
+.parchment-section {
+  margin-bottom: 18px;
+}
+
+.parchment-label {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #a179d9;
+}
+
+.parchment-text {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.38rem, 4.2vw, 1.62rem);
+  line-height: 1.62;
+  color: #463254;
+  white-space: pre-wrap;
+}
+
+.parchment-closing-block {
+  margin-top: 26px;
+  text-align: right;
+}
+
+.parchment-closing {
+  margin: 0 0 4px;
+  font-family: var(--font-script);
+  font-size: 1.52rem;
+  color: #6b5380;
+}
+
+.parchment-signature {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d6568b;
+}
+
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+@media (max-width: 520px) {
+  .parchment-card {
+    padding: 28px 18px 26px;
+  }
+
+  .parchment-closing-block {
+    text-align: center;
+  }
+
+  .parchment-holiday-mark {
+    margin-top: 14px;
+  }
+}

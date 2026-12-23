@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#fff2e5"/>
+  <rect x="22" y="22" width="76" height="76" rx="14" fill="#ffffff" stroke="#b998ff" stroke-width="4"/>
+  <line x1="47" y1="22" x2="47" y2="98" stroke="#e4d6ff" stroke-width="3"/>
+  <line x1="73" y1="22" x2="73" y2="98" stroke="#e4d6ff" stroke-width="3"/>
+  <line x1="22" y1="47" x2="98" y2="47" stroke="#e4d6ff" stroke-width="3"/>
+  <line x1="22" y1="73" x2="98" y2="73" stroke="#e4d6ff" stroke-width="3"/>
+  <text x="34.5" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#8b62e8">5</text>
+  <text x="85.5" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#ff74aa">9</text>
+  <text x="60" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#5da9f6">3</text>
+  <text x="34.5" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#ff9e6b">7</text>
+  <text x="85.5" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#8b62e8">1</text>
+</svg>

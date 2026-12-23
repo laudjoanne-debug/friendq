@@ -1,0 +1,114 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Level 1: Memory Match Styles
+   ========================================================================== */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.mem-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mem-card.is-flipped,
+.mem-card.is-matched {
+  transform: rotateY(180deg);
+}
+
+.mem-card.is-matched .mem-face-front {
+  background: linear-gradient(145deg, #eafff3 0%, #fff8fc 100%);
+  border-color: #77d4a5;
+  box-shadow: 0 8px 20px rgba(74, 184, 128, 0.24);
+}
+
+.mem-card.is-mismatch .mem-face-front {
+  animation: memShake 340ms ease;
+}
+
+.mem-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 18px rgba(125, 86, 216, 0.14);
+}
+
+.mem-face-back {
+  background: linear-gradient(145deg, #d7c3ff 0%, #ffb7d5 58%, #ffdcc2 100%);
+  color: #ffffff;
+  font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+}
+
+.mem-face-back::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 14px;
+  border: 2px dashed rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.mem-face-front {
+  background: linear-gradient(160deg, #ffffff 0%, #fff7fc 100%);
+  border-color: #e6d7ff;
+  transform: rotateY(180deg);
+}
+
+.mem-symbol {
+  font-size: clamp(1.85rem, 6.2vw, 2.5rem);
+  line-height: 1;
+}
+
+.mem-label {
+  font-size: clamp(0.62rem, 2vw, 0.72rem);
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.1;
+}
+
+@keyframes memShake {
+  0%, 100% { transform: rotateY(180deg) translateX(0); }
+  25% { transform: rotateY(180deg) translateX(-5px); }
+  75% { transform: rotateY(180deg) translateX(5px); }
+}
+
+@media (max-width: 460px) {
+  .memory-grid {
+    gap: 8px;
+  }
+
+  .mem-face {
+    border-radius: 16px;
+    padding: 5px;
+  }
+
+  .mem-face-back::after {
+    inset: 5px;
+    border-radius: 11px;
+  }
+}

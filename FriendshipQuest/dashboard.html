@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b6ff">
+  <title>Friendship Quest — Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="fq-shell">
+    <header class="fq-topbar">
+      <a href="dashboard.html" class="fq-brand">
+        <img src="assets/icons/logo.svg" alt="Friendship Quest logo">
+        <span>Friendship Quest</span>
+      </a>
+      <div class="fq-topbar-actions">
+        <a href="admin.html" id="adminNavBtn" class="fq-btn fq-btn-soft fq-btn-sm hidden">Admin 👑</a>
+        <button type="button" class="fq-icon-btn" data-sound-toggle aria-label="Toggle sound">🔊</button>
+        <button type="button" class="fq-btn fq-btn-secondary fq-btn-sm" data-logout>
+          Logout <span class="hide-mobile" id="playerChipName"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="dashLoading" class="fq-card fq-loading">
+        <div class="fq-spinner" aria-hidden="true"></div>
+        <p>Loading your friendship adventure...</p>
+      </div>
+
+      <div id="dashContent" class="hidden">
+        <div id="dashAlert" class="fq-alert" role="alert"></div>
+
+        <section class="fq-card dash-hero">
+          <div class="dash-greeting-row">
+            <div id="playerAvatar" class="dash-avatar" aria-hidden="true">🌸</div>
+            <div>
+              <h1 id="playerGreeting" class="dash-title">Welcome to Friendship Quest!</h1>
+              <p class="dash-subtitle">Four adventures are waiting for you. Are you ready to unlock your surprise?</p>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span id="overallLabel">0 / 4 Challenges Completed</span>
+              <span id="overallPercent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Overall quest progress">
+              <div id="overallFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <h2>Your Quest Map 🗺️</h2>
+        </div>
+
+        <section id="levelsGrid" class="levels-grid" aria-label="Game levels"></section>
+
+        <section id="letterBanner" class="letter-banner" aria-label="Secret letter status">
+          <img src="assets/letters/envelope-seal.svg" alt="Sealed friendship letter" class="letter-banner-icon">
+          <div class="letter-banner-body">
+            <span id="letterBadge" class="fq-badge fq-badge-locked">🔒 Locked</span>
+            <h3 id="letterTitle">Your Secret Letter</h3>
+            <p id="letterDesc">Complete all four challenges to unlock your personalized surprise!</p>
+          </div>
+          <div id="letterCta" class="letter-banner-cta"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="fq-footer">
+      "Five Friends. Four Challenges. Five Secret Letters. One Unforgettable Adventure."
+    </footer>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

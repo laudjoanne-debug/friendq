@@ -1,0 +1,227 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Login Page Styles
+   ========================================================================== */
+
+.login-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 24px 26px;
+  animation: fqPopIn 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(90deg, #c9b6ff 0%, #ff9ec4 35%, #ffd4b8 70%, #a8d8ff 100%);
+}
+
+.login-hero-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.login-hero-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 22px;
+  object-fit: contain;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(154, 116, 240, 0.22);
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #efe8ff, #ffe8f2);
+}
+
+.login-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #724ec7 0%, #f06ba2 60%, #e0985c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+}
+
+.login-tagline {
+  margin: 6px 0 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.02em;
+}
+
+.login-welcome {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  max-width: 330px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding-left: 4px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 1.05rem;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px 12px 44px;
+  border-radius: 18px;
+  border: 2px solid rgba(180, 152, 232, 0.34);
+  background: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field-input::placeholder {
+  color: #b5a6c7;
+  font-weight: 500;
+}
+
+.field-input:focus {
+  border-color: var(--pink-bright);
+  box-shadow: 0 0 0 4px rgba(255, 134, 184, 0.18);
+}
+
+.field-input.has-toggle {
+  padding-right: 48px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  transition: background var(--transition);
+}
+
+.pw-toggle:hover {
+  background: var(--lavender-soft);
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 4px;
+  min-height: 52px;
+  font-size: 1.08rem;
+}
+
+.friends-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1.5px dashed rgba(180, 152, 232, 0.35);
+}
+
+.friend-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border-soft);
+  color: var(--ink-soft);
+}
+
+.login-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.config-banner {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff6e6;
+  border: 1.5px solid #ffd28a;
+  color: #8a5812;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 24px 18px 22px;
+  }
+
+  .login-title {
+    font-size: 1.7rem;
+  }
+
+  .login-hero-img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+}

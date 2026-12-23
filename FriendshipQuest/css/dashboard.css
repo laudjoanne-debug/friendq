@@ -1,0 +1,272 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Dashboard Styles
+   ========================================================================== */
+
+.dash-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 22px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fqPopIn 380ms ease;
+}
+
+.dash-hero::after {
+  content: '✨';
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 1.8rem;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.dash-greeting-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dash-avatar {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--lavender-soft);
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(154, 116, 240, 0.2);
+}
+
+.dash-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 3.8vw, 1.95rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.dash-subtitle {
+  margin: 5px 0 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.progress-box {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 20px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border-soft);
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: #ede6f9;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b492ff 0%, #ff8cb8 55%, #ffc978 100%);
+  transition: width 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 4px 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  color: var(--ink);
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: fqPopIn 420ms ease both;
+}
+
+.level-card:hover:not(.is-locked) {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.level-card.is-locked {
+  opacity: 0.78;
+  filter: saturate(0.75);
+}
+
+.level-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.level-illus {
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(125, 86, 216, 0.14);
+  flex: 0 0 auto;
+}
+
+.level-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin: 0 0 2px;
+}
+
+.level-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.level-sub {
+  margin: 2px 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c25583;
+}
+
+.level-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.level-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.level-card-actions .fq-btn {
+  width: 100%;
+}
+
+/* Secret Letter Feature Card */
+.letter-banner {
+  margin-top: 22px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, rgba(255, 248, 232, 0.94) 0%, rgba(255, 235, 244, 0.94) 100%);
+  border: 2px solid rgba(255, 200, 175, 0.55);
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.letter-banner.unlocked {
+  background: linear-gradient(135deg, #fff5d9 0%, #ffe0ee 55%, #ebe2ff 100%);
+  border-color: rgba(255, 152, 198, 0.72);
+  animation: fqPulseSoft 3.4s ease-in-out infinite;
+}
+
+.letter-banner-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  flex: 0 0 auto;
+  box-shadow: 0 8px 20px rgba(240, 130, 170, 0.2);
+}
+
+.letter-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.letter-banner-body h3 {
+  margin: 4px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--ink);
+}
+
+.letter-banner-body p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.letter-banner-cta {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .letter-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .letter-banner-cta,
+  .letter-banner-cta .fq-btn {
+    width: 100%;
+  }
+
+  .dash-greeting-row {
+    align-items: flex-start;
+  }
+
+  .dash-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.7rem;
+  }
+}

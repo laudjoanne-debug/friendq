@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8d9ff"/>
+      <stop offset="50%" stop-color="#ffd6e7"/>
+      <stop offset="100%" stop-color="#d4ecff"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="30" y1="30" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff8fb8"/>
+      <stop offset="100%" stop-color="#b48cff"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#9e7bd6" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#bg)"/>
+  <circle cx="28" cy="28" r="5" fill="#fff7d6" opacity="0.95"/>
+  <circle cx="94" cy="30" r="3.5" fill="#ffffff" opacity="0.9"/>
+  <path d="M90 86l2.5 5.5 5.5 2.5-5.5 2.5L90 102l-2.5-5.5L82 94l5.5-2.5L90 86z" fill="#fff5b8"/>
+  <path d="M24 78l2 4.5 4.5 2-4.5 2L24 91l-2-4.5L17.5 84.5 22 82.5 24 78z" fill="#ffffff"/>
+  <g filter="url(#soft)">
+    <path d="M60 88C60 88 28 69 28 48.5C28 38.8 35.6 31 45 31C51.2 31 56.6 34.4 60 39.6C63.4 34.4 68.8 31 75 31C84.4 31 92 38.8 92 48.5C92 69 60 88 60 88Z" fill="url(#heart)"/>
+  </g>
+  <path d="M46 47c0-4 3-7 7-7" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M60 46l3 6.5 7 1-5 4.8 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-4.8 7-1L60 46z" fill="#fff9db"/>
+</svg>

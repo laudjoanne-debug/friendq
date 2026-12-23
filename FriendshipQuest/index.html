@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b6ff">
+  <meta name="description" content="Friendship Quest — Five Friends. Four Challenges. Five Secret Letters. One Unforgettable Adventure.">
+  <title>Friendship Quest — Login</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="fq-card login-card" aria-labelledby="loginTitle">
+      <div class="login-hero-wrap">
+        <img
+          src="./friendq.png"
+          alt="FriendsQuest friends pixel-art photo"
+          class="login-hero-img"
+        >
+        <h1 id="loginTitle" class="login-title">Friendship Quest</h1>
+        <p class="login-tagline">Five Friends · Four Challenges · Five Secret Letters</p>
+        <p class="login-welcome">Welcome back, adventurer! Your friendship journey is waiting.</p>
+      </div>
+
+      <div id="loginAlert" class="fq-alert" role="alert" aria-live="polite"></div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field-group">
+          <label for="username" class="field-label">Username</label>
+          <div class="input-wrap">
+            <span class="field-icon" aria-hidden="true">🌸</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="field-input"
+              placeholder="e.g. joanne"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password" class="field-label">Password</label>
+          <div class="input-wrap">
+            <span class="field-icon" aria-hidden="true">🔐</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="field-input has-toggle"
+              placeholder="Enter your secret password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              id="togglePassword"
+              class="pw-toggle"
+              aria-label="Show password"
+            >👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginSubmit" class="fq-btn fq-btn-primary login-submit">
+          Start My Adventure 💖
+        </button>
+      </form>
+
+      <div class="friends-strip" aria-label="Authorized players">
+        <span class="friend-pill">🌷 Joanne</span>
+        <span class="friend-pill">🦋 April</span>
+        <span class="friend-pill">🌼 Raiane</span>
+        <span class="friend-pill">✨ Xhannah</span>
+        <span class="friend-pill">🍓 Jehanne</span>
+      </div>
+
+      <p class="login-note">Private quest — accounts are created by the administrator only.</p>
+    </section>
+
+    <footer class="fq-footer">
+      "Five Friends. Four Challenges. Five Secret Letters. One Unforgettable Adventure."
+    </footer>
+  </main>
+
+  <script src="js/sound.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

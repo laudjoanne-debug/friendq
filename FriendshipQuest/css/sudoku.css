@@ -1,0 +1,131 @@
+/* ==========================================================================
+   FRIENDSHIP QUEST — Level 4: 9x9 Mobile-First Sudoku Styles
+   ========================================================================== */
+
+.sudoku-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 3px solid #8a69d9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(125, 86, 216, 0.14);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.sd-cell {
+  border: 1px solid #e4d8fb;
+  background: #ffffff;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 4.7vw, 1.52rem);
+  font-weight: 500;
+  color: #6b45c7;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Crisp 3x3 box dividers */
+.sd-cell[data-col="2"],
+.sd-cell[data-col="5"] {
+  border-right: 2.5px solid #9675e2;
+}
+
+.sd-cell[data-row="2"],
+.sd-cell[data-row="5"] {
+  border-bottom: 2.5px solid #9675e2;
+}
+
+.sd-cell.is-given {
+  color: var(--ink);
+  font-weight: 600;
+  background: #faf6ff;
+}
+
+.sd-cell.is-related {
+  background: #f1ebff;
+}
+
+.sd-cell.is-same {
+  background: #ffe3f0;
+}
+
+.sd-cell.is-selected {
+  background: #d5c1ff !important;
+  box-shadow: inset 0 0 0 2px #7c54d4;
+}
+
+.sd-cell.is-error {
+  color: #d63a62 !important;
+  background: #ffe6ec !important;
+}
+
+/* Mobile-friendly Keypad */
+.sudoku-keypad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.num-key {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2px solid var(--border-soft);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--purple-deep);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(125, 86, 216, 0.08);
+  transition: transform 120ms ease, background 120ms ease;
+  touch-action: manipulation;
+}
+
+.num-key:active {
+  transform: scale(0.92);
+  background: var(--lavender-soft);
+}
+
+.sudoku-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sudoku-tools .fq-btn {
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 440px) {
+  .sudoku-keypad {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .num-key {
+    min-height: 50px;
+    font-size: 1.26rem;
+  }
+
+  .sudoku-tools {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

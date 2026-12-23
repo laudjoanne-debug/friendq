@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b6ff">
+  <title>Friendship Quest — Admin Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="fq-shell admin-shell">
+    <header class="fq-topbar">
+      <a href="dashboard.html" class="fq-brand">
+        <img src="assets/icons/logo.svg" alt="Friendship Quest logo">
+        <span>Friendship Quest Admin</span>
+      </a>
+      <div class="fq-topbar-actions">
+        <a href="dashboard.html" class="fq-btn fq-btn-secondary fq-btn-sm">Player View</a>
+        <button type="button" class="fq-icon-btn" data-sound-toggle aria-label="Toggle sound">🔊</button>
+        <button type="button" class="fq-btn fq-btn-secondary fq-btn-sm" data-logout>Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="adminLoading" class="fq-card fq-loading">
+        <div class="fq-spinner" aria-hidden="true"></div>
+        <p>Verifying administrator access...</p>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div id="adminAlert" class="fq-alert" role="alert"></div>
+
+        <section class="fq-card admin-hero">
+          <h1 id="adminGreeting">Administrator Dashboard 👑</h1>
+          <p>Manage the five Friendship Quest accounts, monitor progress, and craft each private secret letter.</p>
+        </section>
+
+        <section class="stats-grid" aria-label="Overview statistics">
+          <div class="stat-card">
+            <div id="statTotal" class="stat-num">0</div>
+            <div class="stat-label">Total Players</div>
+          </div>
+          <div class="stat-card">
+            <div id="statActive" class="stat-num">0</div>
+            <div class="stat-label">Active Players</div>
+          </div>
+          <div class="stat-card">
+            <div id="statLevels" class="stat-num">0</div>
+            <div class="stat-label">Completed Levels</div>
+          </div>
+          <div class="stat-card">
+            <div id="statFinished" class="stat-num">0</div>
+            <div class="stat-label">Finished All 4</div>
+          </div>
+          <div class="stat-card">
+            <div id="statLetters" class="stat-num">0</div>
+            <div class="stat-label">Letters Unlocked</div>
+          </div>
+        </section>
+
+        <section class="fq-card admin-panel">
+          <h2>Player Management & Progress 🌸</h2>
+          <div id="playersList" class="players-list"></div>
+        </section>
+
+        <section id="letterEditorPanel" class="fq-card admin-panel">
+          <h2>Secret Letter Manager 💌</h2>
+          <div class="editor-layout">
+            <form id="letterForm" class="editor-form">
+              <div>
+                <label for="letterPlayerSelect" class="editor-label">Assign to Player</label>
+                <select id="letterPlayerSelect" class="editor-select"></select>
+              </div>
+              <div>
+                <label for="letterTitleInput" class="editor-label">Letter Title</label>
+                <input type="text" id="letterTitleInput" class="editor-input" required>
+              </div>
+              <div>
+                <label for="letterBodyInput" class="editor-label">Personal Message</label>
+                <textarea id="letterBodyInput" class="editor-textarea" required></textarea>
+              </div>
+              <div>
+                <label for="letterMemoriesInput" class="editor-label">Friendship Memories</label>
+                <textarea id="letterMemoriesInput" class="editor-textarea"></textarea>
+              </div>
+              <div>
+                <label for="letterAppreciationInput" class="editor-label">Appreciation Message</label>
+                <textarea id="letterAppreciationInput" class="editor-textarea"></textarea>
+              </div>
+              <div>
+                <label for="letterClosingInput" class="editor-label">Personalized Closing</label>
+                <input type="text" id="letterClosingInput" class="editor-input">
+              </div>
+              <div>
+                <label for="letterSignatureInput" class="editor-label">Signature</label>
+                <input type="text" id="letterSignatureInput" class="editor-input">
+              </div>
+              <button type="submit" id="saveLetterBtn" class="fq-btn fq-btn-primary">
+                Save Secret Letter 💌
+              </button>
+            </form>
+
+            <aside class="preview-box" aria-label="Live letter preview">
+              <div class="preview-tag">Live Stationery Preview</div>
+              <h3 id="prevTitle" class="preview-title"></h3>
+              <p id="prevBody" class="preview-text"></p>
+              <p id="prevMemories" class="preview-text"></p>
+              <p id="prevAppreciation" class="preview-text"></p>
+              <p id="prevClosing" class="preview-closing"></p>
+              <p id="prevSignature" class="preview-signature"></p>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
